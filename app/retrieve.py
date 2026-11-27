@@ -1,7 +1,9 @@
 import chromadb
+from pathlib import Path
 from sentence_transformers import SentenceTransformer
 
-CHROMA_DIR = "chroma_db"
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+CHROMA_PATH = PROJECT_ROOT / "chroma_db"
 EMBEDDING_MODEL = "all-MiniLM-L6-v2"
 
 # Load embedding model
@@ -9,7 +11,7 @@ model = SentenceTransformer(EMBEDDING_MODEL)
 
 # Connect to existing chromadb
 client = chromadb.PersistentClient(
-    path=CHROMA_DIR
+    path=CHROMA_PATH
 )
 
 collection = client.get_collection(
