@@ -13,6 +13,7 @@ def validate_citations(answer: str, source_count: int):
     citations = extract_citations(answer)
 
     valid_ids = set(range(1, source_count + 1))
+    has_citation = bool(citations)
 
     invalid = [
         citation
@@ -23,7 +24,8 @@ def validate_citations(answer: str, source_count: int):
     return {
         "citations": citations,
         "invalid_citations": invalid,
-        "all_valid": len(invalid) == 0
+        "has_citations": has_citation,
+        "all_valid": has_citation and not invalid
     }
 
 if __name__ == "__main__":
