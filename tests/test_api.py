@@ -12,7 +12,7 @@ def test_health_endpoint():
 def test_ask_success(monkeypatch):
     fake_result = {
         "answer": "Monitor latency [Source 1].",
-        "source": [
+        "sources": [
             {
                 "id": 1,
                 "source": "deployment_guide.txt",
@@ -40,7 +40,7 @@ def test_ask_success(monkeypatch):
     data = response.json()
 
     assert data["answer"] == "Monitor latency [Source 1]."
-    assert len(data["source"]) == 1
+    assert len(data["sources"]) == 1
     assert data["sources"][0]["section"] == "Monitoring"
     assert data["latency_ms"] == 12.5
 
